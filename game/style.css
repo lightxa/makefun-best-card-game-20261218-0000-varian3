@@ -1,0 +1,78 @@
+/* Moonmarket Auction table: deep indigo night market, gold trim, big readable cards. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #0b0926; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b2a6e 0%, #17143d 55%, #0b0926 100%);
+  color: #f5ecd7; min-height: 100vh; overflow: hidden;
+}
+#table { max-width: 1240px; margin: 0 auto; padding: 14px 22px; display: flex; flex-direction: column; gap: 8px; height: 100vh; }
+#scorebar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.purse { display: flex; align-items: baseline; gap: 8px; background: #221e57; border: 2px solid #c9a44a; border-radius: 14px; padding: 8px 18px; }
+.purse.vex { border-color: #b0526b; }
+.who { font-weight: bold; letter-spacing: 2px; font-size: 20px; }
+.coins { font-size: 34px; font-weight: bold; color: #ffd968; }
+.score { font-size: 34px; font-weight: bold; color: #8ef0d2; }
+.lbl { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: .8; }
+#lot-counter { font-size: 24px; font-weight: bold; letter-spacing: 3px; color: #ffd968; }
+#rival-row { display: flex; align-items: center; gap: 18px; justify-content: center; }
+#rival-face { font-size: 44px; color: #e88bb0; text-shadow: 0 0 18px #b0526b; }
+#rival-hand { display: flex; gap: 6px; }
+.card-back { width: 46px; height: 64px; border-radius: 8px; border: 2px solid #e88bb0;
+  background: repeating-linear-gradient(45deg, #4a1f3d 0 8px, #5d2750 8px 16px); display: grid; place-items: center; color: #ffd968; font-size: 22px; }
+#rival-mood { font-style: italic; font-size: 19px; color: #f3c6d8; min-width: 300px; }
+#arena { display: flex; align-items: center; justify-content: center; gap: 26px; flex: 1; }
+.collection { width: 150px; min-height: 190px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.collection::before { content: attr(data-label); width: 100%; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .75; }
+.mini { width: 42px; height: 58px; border-radius: 7px; border: 2px solid #c9a44a; background: #fff8e6; color: #241d4d;
+  display: grid; place-items: center; font-size: 20px; font-weight: bold; }
+#lot-card { width: 238px; height: 316px; border-radius: 20px; padding: 16px; text-align: center; position: relative;
+  background: linear-gradient(165deg, #fff8e6, #f3dfae); color: #241d4d; border: 5px solid #c9a44a;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 44px rgba(255,217,104,.35); animation: deal .45s ease; }
+#lot-card .suit { font-size: 80px; line-height: 1.05; }
+#lot-card .lot-name { font-size: 30px; font-weight: bold; margin: 6px 0; }
+#lot-card .lot-suit { font-size: 17px; letter-spacing: 2px; text-transform: uppercase; }
+#lot-card .estimate { margin-top: 14px; font-size: 21px; background: #241d4d; color: #ffd968; border-radius: 10px; padding: 8px; }
+#lot-card .pair-note { margin-top: 10px; font-size: 16px; font-style: italic; }
+#bid-panel { width: 300px; text-align: center; background: #221e57; border: 2px solid #c9a44a; border-radius: 18px; padding: 18px; }
+.bid-label { letter-spacing: 3px; font-size: 15px; opacity: .85; }
+#bid-amount { font-size: 84px; font-weight: bold; color: #ffd968; line-height: 1.05; }
+#bid-leader { font-size: 20px; font-weight: bold; color: #8ef0d2; min-height: 26px; }
+#message { font-size: 18px; font-style: italic; min-height: 48px; margin: 8px 0; color: #f5ecd7; }
+#actions { display: flex; gap: 10px; justify-content: center; }
+button { font-family: inherit; font-size: 19px; font-weight: bold; cursor: pointer; border-radius: 12px;
+  border: 2px solid #c9a44a; background: #3a3480; color: #f5ecd7; padding: 10px 16px; transition: transform .12s, background .12s; }
+button:hover:not(:disabled) { transform: translateY(-2px); background: #4a43a0; }
+button:disabled { opacity: .35; cursor: default; }
+#call-btn { background: #7c2745; border-color: #e88bb0; }
+kbd { font-size: 13px; background: #17143d; border-radius: 4px; padding: 1px 6px; }
+#hand-row { text-align: center; }
+#hand-label { letter-spacing: 2px; font-size: 14px; opacity: .85; margin-bottom: 6px; }
+#hand { display: flex; gap: 14px; justify-content: center; }
+.hand-card { width: 148px; height: 178px; border-radius: 16px; padding: 10px; cursor: pointer; text-align: center;
+  border: 4px solid; background: linear-gradient(170deg, #fffdf4, #efe3c2); color: #241d4d;
+  box-shadow: 0 10px 26px rgba(0,0,0,.5); transition: transform .15s, box-shadow .15s; }
+.hand-card:hover:not(:disabled) { transform: translateY(-14px) rotate(-1deg); box-shadow: 0 20px 36px rgba(0,0,0,.55); }
+.hand-card:disabled { opacity: .45; cursor: default; }
+.hand-card .icon { font-size: 40px; line-height: 1.1; }
+.hand-card .amount { font-size: 36px; font-weight: bold; }
+.hand-card .kind { font-size: 19px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+.hand-card .desc { font-size: 14.5px; margin-top: 5px; line-height: 1.25; }
+.hand-card.raise { border-color: #2e9e7b; } .hand-card.raise .icon, .hand-card.raise .amount { color: #177a5c; }
+.hand-card.bluff { border-color: #b0526b; } .hand-card.bluff .icon, .hand-card.bluff .amount { color: #a12c4e; }
+.hand-card.peek { border-color: #4a6fd4; } .hand-card.peek .icon, .hand-card.peek .amount { color: #3153ad; }
+#overlay { position: fixed; inset: 0; display: none; place-items: center; background: rgba(8,6,30,.72); z-index: 5; }
+#overlay.show { display: grid; }
+#overlay-card { width: 680px; max-width: 92vw; text-align: center; background: linear-gradient(170deg, #2b2a6e, #17143d);
+  border: 4px solid #c9a44a; border-radius: 26px; padding: 38px 48px; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+#overlay-moon { font-size: 74px; color: #ffd968; text-shadow: 0 0 30px #ffd968; }
+#overlay-title { font-size: 54px; color: #ffd968; margin: 4px 0 10px; }
+#overlay-text { font-size: 21px; line-height: 1.45; }
+#overlay-rules { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+.rule { flex: 1; background: #221e57; border: 2px solid #c9a44a; border-radius: 14px; padding: 12px 8px; font-size: 16px; line-height: 1.35; }
+.rule b { display: block; font-size: 30px; margin-bottom: 4px; }
+#overlay-btn { font-size: 25px; padding: 14px 34px; background: #c9a44a; color: #241d4d; }
+@keyframes deal { from { transform: translateY(-46px) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes snap { from { transform: scale(1.5) rotate(6deg); } to { transform: scale(1); } }
+.shake { animation: shake .4s ease; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonmarket Auction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="table">
+  <header id="scorebar">
+    <div class="purse you"><span class="who">YOU</span><span id="you-coins" class="coins">30</span><span class="lbl">coins</span><span id="you-score" class="score">0</span><span class="lbl">collection</span></div>
+    <div id="lot-counter">LOT 1 / 8</div>
+    <div class="purse vex"><span class="who">VEX</span><span id="vex-coins" class="coins">30</span><span class="lbl">coins</span><span id="vex-score" class="score">0</span><span class="lbl">collection</span></div>
+  </header>
+
+  <section id="rival-row">
+    <div id="rival-face" aria-hidden="true">☾</div>
+    <div id="rival-hand"></div>
+    <div id="rival-mood">Vex is watching the lot…</div>
+  </section>
+
+  <section id="arena">
+    <div id="your-collection" class="collection"></div>
+    <div id="lot-card"></div>
+    <div id="bid-panel">
+      <div class="bid-label">CURRENT BID</div>
+      <div id="bid-amount">0</div>
+      <div id="bid-leader">house opens</div>
+      <div id="message">Bid, bluff, or walk away.</div>
+      <div id="actions">
+        <button id="pass-btn" type="button">Pass <kbd>P</kbd></button>
+        <button id="call-btn" type="button">Call bluff! <kbd>C</kbd></button>
+      </div>
+    </div>
+    <div id="vex-collection" class="collection"></div>
+  </section>
+
+  <section id="hand-row">
+    <div id="hand-label">YOUR HAND · click a card or press 1–5</div>
+    <div id="hand"></div>
+  </section>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-moon">☾</div>
+      <h1 id="overlay-title">Moonmarket Auction</h1>
+      <p id="overlay-text"></p>
+      <div id="overlay-rules"></div>
+      <button id="overlay-btn" type="button">Open the market</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
